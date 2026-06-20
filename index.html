@@ -185,7 +185,6 @@
 <div class="reveal">
 <div class="slides">
 
-<!-- ===== SLIDE 1: COVER ===== -->
 <section data-background-gradient="radial-gradient(circle at 30% 30%, #1d1730, #111318 60%)" class="fitwrap">
 <div class="fit-inner">
 <div class="fit-body">
@@ -204,7 +203,6 @@
 </div>
 </section>
 
-<!-- ===== SLIDE 2: HOOK ===== -->
 <section data-background-color="#111318" class="fitwrap">
 <div class="fit-inner">
 <div class="fit-body">
@@ -224,7 +222,6 @@
 </div>
 </section>
 
-<!-- ===== SLIDE 3: WHAT IS MATRIX ===== -->
 <section data-background-color="#111318" class="fitwrap">
 <div class="fit-inner">
 <div class="fit-body">
@@ -250,7 +247,6 @@
 </div>
 </section>
 
-<!-- ===== SLIDE 4: STRUCTURE ===== -->
 <section data-background-color="#111318" class="fitwrap">
 <div class="fit-inner">
 <div class="fit-body">
@@ -258,18 +254,8 @@
   <h2 class="anim">โครงสร้างของวันนี้</h2>
   <div class="anim divider neutral"></div>
   <div class="anim grid grid-2" style="margin-top:10px;">
-    <div class="card pink">
-      <div class="tag">Model 01 — Friendzone</div>
-      <h3 class="c-pink" style="margin-top:8px;">"อนาคตจะเป็นอย่างไร?"</h3>
-      <div class="flow" style="justify-content:flex-start; margin-top:14px;">
-        <div class="node">สถานะปัจจุบัน</div><span class="arrow">→</span>
-        <div class="node c-pink">Markov Chain</div><span class="arrow">→</span>
-        <div class="node">Steady-State</div>
-      </div>
-      <p style="margin-top:14px;">ทำนายว่าระบบจะลู่เข้าสู่สถานะใดในระยะยาว</p>
-    </div>
     <div class="card green">
-      <div class="tag">Model 02 — Portfolio</div>
+      <div class="tag">Model 01 — Portfolio</div>
       <h3 class="c-green" style="margin-top:8px;">"ตัดสินใจอย่างไรให้ดีที่สุด?"</h3>
       <div class="flow" style="justify-content:flex-start; margin-top:14px;">
         <div class="node">ข้อมูลหุ้นจริง</div><span class="arrow">→</span>
@@ -278,17 +264,183 @@
       </div>
       <p style="margin-top:14px;">หาสัดส่วนการลงทุนที่ความเสี่ยงต่ำที่สุด</p>
     </div>
+    <div class="card pink">
+      <div class="tag">Model 02 — Friendzone</div>
+      <h3 class="c-pink" style="margin-top:8px;">"อนาคตจะเป็นอย่างไร?"</h3>
+      <div class="flow" style="justify-content:flex-start; margin-top:14px;">
+        <div class="node">สถานะปัจจุบัน</div><span class="arrow">→</span>
+        <div class="node c-pink">Markov Chain</div><span class="arrow">→</span>
+        <div class="node">Steady-State</div>
+      </div>
+      <p style="margin-top:14px;">ทำนายว่าระบบจะลู่เข้าสู่สถานะใดในระยะยาว</p>
+    </div>
   </div>
 </div>
 </div>
 </section>
 
-<!-- ===== SLIDE 5: MODEL 1 INTRO ===== -->
+<section data-background-gradient="radial-gradient(circle at 75% 30%, #0d2b24, #111318 60%)" class="fitwrap">
+<div class="fit-inner">
+<div class="fit-body">
+  <div class="center-slide">
+    <span class="anim kicker green">Model 01 — Portfolio Matrix</span>
+    <h1 style="font-size:1.7em;">จัดพอร์ตหุ้น<br>ให้เสี่ยงน้อยที่สุด</h1>
+    <div class="anim divider green"></div>
+    <p class="anim lead"><strong>Harry Markowitz (Nobel 1990)</strong> พิสูจน์ว่า
+      ความเสี่ยงของพอร์ตไม่ได้ขึ้นกับแค่ความเสี่ยงของหุ้นแต่ละตัว
+      แต่ขึ้นกับว่าหุ้น<span class="c-green">เคลื่อนไหวพร้อมกันหรือสวนทางกัน</span></p>
+    <p class="anim lead" style="margin-top:18px;">ถ้ามีเงิน 100,000 บาท —
+      จะแบ่งลงทุนอย่างไรให้เสี่ยงน้อยที่สุด?</p>
+  </div>
+</div>
+</div>
+</section>
+
+<section data-background-color="#111318" class="fitwrap">
+<div class="fit-inner">
+<div class="fit-body">
+  <span class="anim kicker green">Model 01</span>
+  <h2 class="anim">Covariance คืออะไร?</h2>
+  <div class="anim divider green"></div>
+  <div class="anim grid grid-2" style="align-items:start;">
+    <div class="card">
+      <div class="tag">Variance — ความแปรปรวน</div>
+      <div class="anim math-hero" style="padding:16px; margin:12px 0;">
+        \[ \sigma_i^2 = \frac{1}{n}\sum_{t=1}^{n}(R_{it}-\bar R_i)^2 \]
+      </div>
+      <p>วัดว่าราคาหุ้น<strong>ตัวเดียว</strong>ผันผวนมากแค่ไหน</p>
+    </div>
+    <div class="card green">
+      <div class="tag c-green">Covariance — ความแปรปรวนร่วม</div>
+      <div class="anim math-hero green" style="padding:16px; margin:12px 0;">
+        \[ \text{cov}(i,j) = \frac{1}{n}\sum_{t=1}^{n}(R_{it}-\bar R_i)(R_{jt}-\bar R_j) \]
+      </div>
+      <p>วัดว่าหุ้น<strong>สองตัว</strong>เคลื่อนไหวทางเดียวกันหรือตรงข้าม</p>
+    </div>
+  </div>
+  <div class="anim callout green" style="margin-top:22px;">
+    เส้นราคาวิ่ง<strong>ไปทางเดียวกัน</strong> → Covariance สูง → กระจายความเสี่ยงได้น้อย &nbsp;|&nbsp;
+    วิ่ง<strong class="c-green">สวนทางกัน</strong> → Covariance ต่ำ → หักล้างความผันผวนได้ดี
+  </div>
+</div>
+</div>
+</section>
+
+<section data-background-color="#111318" class="fitwrap">
+<div class="fit-inner">
+<div class="fit-body">
+  <span class="anim kicker green">Model 01</span>
+  <h2 class="anim">Covariance Matrix (3×3)</h2>
+  <div class="anim divider green"></div>
+  <div class="anim grid grid-2" style="grid-template-columns:1.1fr 1fr; align-items:start;">
+    <div class="card green">
+      <table class="anim matrix-table">
+        <tr><th></th><th>PTT</th><th>KBANK</th><th>CPALL</th></tr>
+        <tr><th>PTT</th><td class="hl-green">0.0025</td><td>0.0009</td><td class="hl-cyan">0.00023</td></tr>
+        <tr class="row-accent"><th>KBANK</th><td>0.0009</td><td class="hl-green">0.0016</td><td>0.00042</td></tr>
+        <tr><th>CPALL</th><td class="hl-cyan">0.00023</td><td>0.00042</td><td class="hl-green">0.0009</td></tr>
+      </table>
+      <p class="tiny" style="margin-top:12px;">เมทริกซ์เป็น Symmetric เสมอ: cov(A,B) = cov(B,A)</p>
+    </div>
+    <div>
+      <div class="anim callout green" style="margin-bottom:14px;">
+        <strong class="c-green">แนวทแยงหลัก = Variance</strong><br>
+        PTT ผันผวนมากที่สุด (0.0025), CPALL น้อยที่สุด (0.0009)
+      </div>
+      <div class="anim callout" style="border-left-color:var(--cyan); background:rgba(56,208,255,0.07);">
+        <strong class="c-cyan">นอกแนวทแยง = Covariance</strong><br>
+        PTT กับ CPALL มี Covariance ต่ำที่สุด (0.00023)
+        เพราะเป็นคนละอุตสาหกรรมกันมากที่สุด → คู่ที่ช่วยกระจายความเสี่ยงได้ดี
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+
+<section data-background-color="#111318" class="fitwrap">
+<div class="fit-inner">
+<div class="fit-body">
+  <span class="anim kicker green">Model 01</span>
+  <h2 class="anim">สูตรความเสี่ยงของพอร์ต</h2>
+  <div class="anim divider green"></div>
+  <div class="anim math-hero green">
+    \[ \sigma^2_{\text{portfolio}} = \mathbf{w}^\top \Sigma\, \mathbf{w} \]
+  </div>
+  <p class="anim small c-muted" style="margin:16px 0 8px;">เปรียบเทียบให้เห็นว่า Covariance ส่งผลจริง:</p>
+  <table class="anim">
+    <tr><th style="text-align:left;">พอร์ต</th><th>สัดส่วน</th><th>ความเสี่ยง</th></tr>
+    <tr><td style="text-align:left;">ถือ PTT 100%</td><td>100 / 0 / 0</td><td>5.0%</td></tr>
+    <tr class="row-accent"><td style="text-align:left;">แบ่งเท่ากัน 33/33/33</td><td>33 / 33 / 33</td><td class="hl-green">3.69%</td></tr>
+  </table>
+  <div class="anim callout green" style="margin-top:20px;">
+    แค่กระจายหุ้นแบบ naive ก็ลดความเสี่ยงจาก <strong>5.0% เหลือ 3.69%</strong> แล้ว —
+    แต่จะดีกว่านี้ได้อีกด้วย Matrix Optimization
+  </div>
+</div>
+</div>
+</section>
+
+<section data-background-color="#111318" class="fitwrap">
+<div class="fit-inner">
+<div class="fit-body">
+  <span class="anim kicker green">Model 01</span>
+  <h2 class="anim">หาสัดส่วนที่ดีที่สุด — Matrix Inversion</h2>
+  <div class="anim divider green"></div>
+  <div class="anim math-hero green" style="padding:18px;">
+    \[ \mathbf{w}^{*} = \frac{\Sigma^{-1}\mathbf{1}}{\mathbf{1}^\top \Sigma^{-1}\mathbf{1}} \]
+  </div>
+  <div class="anim grid grid-2" style="margin-top:18px; align-items:center;">
+    <div class="card small">
+      <p class="tiny" style="margin-bottom:8px;">ขั้นตอนคำนวณย่อ:</p>
+      \[ \Sigma^{-1}\mathbf{1} = \begin{bmatrix}223\\254\\935\end{bmatrix},\quad
+         \mathbf{1}^\top\Sigma^{-1}\mathbf{1} = 1412 \]
+    </div>
+    <div class="card green">
+      <div class="tag c-green">สัดส่วนที่เหมาะสมที่สุด</div>
+      <div class="bars anim" style="margin-top:12px;">
+        <div class="bar-row"><div class="bar-label" style="width:70px;">PTT</div>
+          <div class="bar-track"><div class="bar-fill bar-cyan" style="width:15.8%;">15.8%</div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:70px;">KBANK</div>
+          <div class="bar-track"><div class="bar-fill bar-cyan" style="width:18%;">18.0%</div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:70px;">CPALL</div>
+          <div class="bar-track"><div class="bar-fill bar-green" style="width:66.2%;">66.2%</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+
+<section data-background-color="#111318" class="fitwrap">
+<div class="fit-inner">
+<div class="fit-body">
+  <span class="anim kicker green">Model 01</span>
+  <h2 class="anim">เปรียบเทียบผลลัพธ์</h2>
+  <div class="anim divider green"></div>
+  <table class="anim">
+    <tr><th style="text-align:left;">พอร์ต</th><th>สัดส่วน (PTT/KBANK/CPALL)</th><th>ความเสี่ยง</th></tr>
+    <tr><td style="text-align:left;">ถือ PTT 100%</td><td>100 / 0 / 0</td><td>5.0%</td></tr>
+    <tr><td style="text-align:left;">ถือ KBANK 100%</td><td>0 / 100 / 0</td><td>4.0%</td></tr>
+    <tr><td style="text-align:left;">ถือ CPALL 100%</td><td>0 / 0 / 100</td><td>3.0%</td></tr>
+    <tr><td style="text-align:left;">แบ่งเท่ากัน</td><td>33 / 33 / 33</td><td>3.69%</td></tr>
+    <tr class="row-accent"><td style="text-align:left;"><strong class="c-green">Minimum Variance</strong></td>
+      <td class="hl-green">15.8 / 18.0 / 66.2</td><td class="hl-green">2.7%</td></tr>
+  </table>
+  <div class="anim callout green" style="margin-top:22px;">
+    <strong class="c-green">ผลลัพธ์ที่น่าทึ่ง:</strong> พอร์ต Minimum Variance เสี่ยงเพียง 2.7%
+    ซึ่ง<strong>ต่ำกว่าหุ้นทุกตัวในพอร์ต</strong> แม้แต่ CPALL ที่ผันผวนน้อยที่สุดยังอยู่ที่ 3.0% —
+    นี่คือ "ปาฏิหาริย์" ของการกระจายความเสี่ยงที่ Markowitz พิสูจน์ด้วยคณิตศาสตร์
+  </div>
+</div>
+</div>
+</section>
+
 <section data-background-gradient="radial-gradient(circle at 75% 30%, #2a1730, #111318 60%)" class="fitwrap">
 <div class="fit-inner">
 <div class="fit-body">
   <div class="center-slide">
-    <span class="anim kicker pink">Model 01 — Friendzone Matrix</span>
+    <span class="anim kicker pink">Model 02 — Friendzone Matrix</span>
     <h1 style="font-size:1.7em;">Friendzone Escape<br>Probability Matrix</h1>
     <div class="anim divider"></div>
     <p class="anim lead">การประยุกต์ใช้ <span class="c-pink">Markov Chain</span> กับความสัมพันธ์ระหว่างมนุษย์
@@ -300,11 +452,10 @@
 </div>
 </section>
 
-<!-- ===== SLIDE 6: 4 STATES ===== -->
 <section data-background-color="#111318" class="fitwrap">
 <div class="fit-inner">
 <div class="fit-body">
-  <span class="anim kicker pink">Model 01</span>
+  <span class="anim kicker pink">Model 02</span>
   <h2 class="anim">4 สถานะความสัมพันธ์</h2>
   <div class="anim divider"></div>
   <div class="anim grid grid-4" style="margin-top:6px;">
@@ -337,11 +488,10 @@
 </div>
 </section>
 
-<!-- ===== SLIDE 7: MATRIX F ===== -->
 <section data-background-color="#111318" class="fitwrap">
 <div class="fit-inner">
 <div class="fit-body">
-  <span class="anim kicker pink">Model 01</span>
+  <span class="anim kicker pink">Model 02</span>
   <h2 class="anim">เมทริกซ์ F — Transition Matrix</h2>
   <div class="anim divider"></div>
   <div class="anim grid grid-2" style="grid-template-columns:1.15fr 1fr; align-items:start;">
@@ -368,11 +518,10 @@
 </div>
 </section>
 
-<!-- ===== SLIDE 8: BEHAVIOR -> MATRIX ===== -->
 <section data-background-color="#111318" class="fitwrap">
 <div class="fit-inner">
 <div class="fit-body">
-  <span class="anim kicker pink">Model 01</span>
+  <span class="anim kicker pink">Model 02</span>
   <h2 class="anim">พฤติกรรมเปลี่ยนตัวเลขใน Matrix</h2>
   <div class="anim divider"></div>
   <p class="anim lead small" style="margin-bottom:18px;">ตัวเลขในเมทริกซ์ไม่ใช่นามธรรม แต่มาจากพฤติกรรมที่ทำในชีวิตจริง</p>
@@ -391,15 +540,16 @@
 </div>
 </section>
 
-<!-- ===== SLIDE 9: STEADY STATE ===== -->
 <section data-background-color="#111318" class="fitwrap">
 <div class="fit-inner">
 <div class="fit-body">
-  <span class="anim kicker pink">Model 01</span>
+  <span class="anim kicker pink">Model 02</span>
   <h2 class="anim">Steady-State — ชะตากรรมคงตัว</h2>
   <div class="anim divider"></div>
-  <div class="anim math-hero pink" style="padding:18px;">
-    \[ \pi F = \pi \qquad\text{โดยที่}\qquad \pi_1+\pi_2+\pi_3+\pi_4 = 1 \]
+  <div class="anim math-hero pink" style="padding:18px; display:flex; align-items:center; justify-content:center; gap:28px; flex-wrap:wrap;">
+    <span>\( \pi F = \pi \)</span>
+    <span class="c-muted" style="font-size:0.7em;">โดยที่</span>
+    <span>\( \pi_1+\pi_2+\pi_3+\pi_4 = 1 \)</span>
   </div>
   <p class="anim small c-muted" style="margin:14px 0 6px;">ผลลัพธ์ระยะยาว: \( \pi \approx [0.09,\ 0.48,\ 0.30,\ 0.13] \)</p>
   <div class="bars anim">
@@ -420,11 +570,10 @@
 </div>
 </section>
 
-<!-- ===== SLIDE 10: BEFORE / AFTER ===== -->
 <section data-background-color="#111318" class="fitwrap">
 <div class="fit-inner">
 <div class="fit-body">
-  <span class="anim kicker pink">Model 01</span>
+  <span class="anim kicker pink">Model 02</span>
   <h2 class="anim">ถ้าเปลี่ยนพฤติกรรม — Matrix ก็เปลี่ยน</h2>
   <div class="anim divider"></div>
   <div class="anim grid grid-2" style="align-items:start;">
@@ -457,170 +606,6 @@
 </div>
 </section>
 
-<!-- ===== SLIDE 11: MODEL 2 INTRO ===== -->
-<section data-background-gradient="radial-gradient(circle at 75% 30%, #0d2b24, #111318 60%)" class="fitwrap">
-<div class="fit-inner">
-<div class="fit-body">
-  <div class="center-slide">
-    <span class="anim kicker green">Model 02 — Portfolio Matrix</span>
-    <h1 style="font-size:1.7em;">จัดพอร์ตหุ้น<br>ให้เสี่ยงน้อยที่สุด</h1>
-    <div class="anim divider green"></div>
-    <p class="anim lead"><strong>Harry Markowitz (Nobel 1990)</strong> พิสูจน์ว่า
-      ความเสี่ยงของพอร์ตไม่ได้ขึ้นกับแค่ความเสี่ยงของหุ้นแต่ละตัว
-      แต่ขึ้นกับว่าหุ้น<span class="c-green">เคลื่อนไหวพร้อมกันหรือสวนทางกัน</span></p>
-    <p class="anim lead" style="margin-top:18px;">ถ้ามีเงิน 100,000 บาท —
-      จะแบ่งลงทุนอย่างไรให้เสี่ยงน้อยที่สุด?</p>
-  </div>
-</div>
-</div>
-</section>
-
-<!-- ===== SLIDE 12: COVARIANCE ===== -->
-<section data-background-color="#111318" class="fitwrap">
-<div class="fit-inner">
-<div class="fit-body">
-  <span class="anim kicker green">Model 02</span>
-  <h2 class="anim">Covariance คืออะไร?</h2>
-  <div class="anim divider green"></div>
-  <div class="anim grid grid-2" style="align-items:start;">
-    <div class="card">
-      <div class="tag">Variance — ความแปรปรวน</div>
-      <div class="anim math-hero" style="padding:16px; margin:12px 0;">
-        \[ \sigma_i^2 = \frac{1}{n}\sum_{t=1}^{n}(R_{it}-\bar R_i)^2 \]
-      </div>
-      <p>วัดว่าราคาหุ้น<strong>ตัวเดียว</strong>ผันผวนมากแค่ไหน</p>
-    </div>
-    <div class="card green">
-      <div class="tag c-green">Covariance — ความแปรปรวนร่วม</div>
-      <div class="anim math-hero green" style="padding:16px; margin:12px 0;">
-        \[ \text{cov}(i,j) = \frac{1}{n}\sum_{t=1}^{n}(R_{it}-\bar R_i)(R_{jt}-\bar R_j) \]
-      </div>
-      <p>วัดว่าหุ้น<strong>สองตัว</strong>เคลื่อนไหวทางเดียวกันหรือตรงข้าม</p>
-    </div>
-  </div>
-  <div class="anim callout green" style="margin-top:22px;">
-    เส้นราคาวิ่ง<strong>ไปทางเดียวกัน</strong> → Covariance สูง → กระจายความเสี่ยงได้น้อย &nbsp;|&nbsp;
-    วิ่ง<strong class="c-green">สวนทางกัน</strong> → Covariance ต่ำ → หักล้างความผันผวนได้ดี
-  </div>
-</div>
-</div>
-</section>
-
-<!-- ===== SLIDE 13: COVARIANCE MATRIX ===== -->
-<section data-background-color="#111318" class="fitwrap">
-<div class="fit-inner">
-<div class="fit-body">
-  <span class="anim kicker green">Model 02</span>
-  <h2 class="anim">Covariance Matrix (3×3)</h2>
-  <div class="anim divider green"></div>
-  <div class="anim grid grid-2" style="grid-template-columns:1.1fr 1fr; align-items:start;">
-    <div class="card green">
-      <table class="anim matrix-table">
-        <tr><th></th><th>PTT</th><th>KBANK</th><th>CPALL</th></tr>
-        <tr><th>PTT</th><td class="hl-green">0.0025</td><td>0.0009</td><td class="hl-cyan">0.00023</td></tr>
-        <tr class="row-accent"><th>KBANK</th><td>0.0009</td><td class="hl-green">0.0016</td><td>0.00042</td></tr>
-        <tr><th>CPALL</th><td class="hl-cyan">0.00023</td><td>0.00042</td><td class="hl-green">0.0009</td></tr>
-      </table>
-      <p class="tiny" style="margin-top:12px;">เมทริกซ์เป็น Symmetric เสมอ: cov(A,B) = cov(B,A)</p>
-    </div>
-    <div>
-      <div class="anim callout green" style="margin-bottom:14px;">
-        <strong class="c-green">แนวทแยงหลัก = Variance</strong><br>
-        PTT ผันผวนมากที่สุด (0.0025), CPALL น้อยที่สุด (0.0009)
-      </div>
-      <div class="anim callout" style="border-left-color:var(--cyan); background:rgba(56,208,255,0.07);">
-        <strong class="c-cyan">นอกแนวทแยง = Covariance</strong><br>
-        PTT กับ CPALL มี Covariance ต่ำที่สุด (0.00023)
-        เพราะเป็นคนละอุตสาหกรรมกันมากที่สุด → คู่ที่ช่วยกระจายความเสี่ยงได้ดี
-      </div>
-    </div>
-  </div>
-</div>
-</div>
-</section>
-
-<!-- ===== SLIDE 14: PORTFOLIO RISK FORMULA ===== -->
-<section data-background-color="#111318" class="fitwrap">
-<div class="fit-inner">
-<div class="fit-body">
-  <span class="anim kicker green">Model 02</span>
-  <h2 class="anim">สูตรความเสี่ยงของพอร์ต</h2>
-  <div class="anim divider green"></div>
-  <div class="anim math-hero green">
-    \[ \sigma^2_{\text{portfolio}} = \mathbf{w}^\top \Sigma\, \mathbf{w} \]
-  </div>
-  <p class="anim small c-muted" style="margin:16px 0 8px;">เปรียบเทียบให้เห็นว่า Covariance ส่งผลจริง:</p>
-  <table class="anim">
-    <tr><th style="text-align:left;">พอร์ต</th><th>สัดส่วน</th><th>ความเสี่ยง</th></tr>
-    <tr><td style="text-align:left;">ถือ PTT 100%</td><td>100 / 0 / 0</td><td>5.0%</td></tr>
-    <tr class="row-accent"><td style="text-align:left;">แบ่งเท่ากัน 33/33/33</td><td>33 / 33 / 33</td><td class="hl-green">3.69%</td></tr>
-  </table>
-  <div class="anim callout green" style="margin-top:20px;">
-    แค่กระจายหุ้นแบบ naive ก็ลดความเสี่ยงจาก <strong>5.0% เหลือ 3.69%</strong> แล้ว —
-    แต่จะดีกว่านี้ได้อีกด้วย Matrix Optimization
-  </div>
-</div>
-</div>
-</section>
-
-<!-- ===== SLIDE 15: OPTIMAL WEIGHT ===== -->
-<section data-background-color="#111318" class="fitwrap">
-<div class="fit-inner">
-<div class="fit-body">
-  <span class="anim kicker green">Model 02</span>
-  <h2 class="anim">หาสัดส่วนที่ดีที่สุด — Matrix Inversion</h2>
-  <div class="anim divider green"></div>
-  <div class="anim math-hero green" style="padding:18px;">
-    \[ \mathbf{w}^{*} = \frac{\Sigma^{-1}\mathbf{1}}{\mathbf{1}^\top \Sigma^{-1}\mathbf{1}} \]
-  </div>
-  <div class="anim grid grid-2" style="margin-top:18px; align-items:center;">
-    <div class="card small">
-      <p class="tiny" style="margin-bottom:8px;">ขั้นตอนคำนวณย่อ:</p>
-      \[ \Sigma^{-1}\mathbf{1} = \begin{bmatrix}223\\254\\935\end{bmatrix},\quad
-         \mathbf{1}^\top\Sigma^{-1}\mathbf{1} = 1412 \]
-    </div>
-    <div class="card green">
-      <div class="tag c-green">สัดส่วนที่เหมาะสมที่สุด</div>
-      <div class="bars anim" style="margin-top:12px;">
-        <div class="bar-row"><div class="bar-label" style="width:70px;">PTT</div>
-          <div class="bar-track"><div class="bar-fill bar-cyan" style="width:15.8%;">15.8%</div></div></div>
-        <div class="bar-row"><div class="bar-label" style="width:70px;">KBANK</div>
-          <div class="bar-track"><div class="bar-fill bar-cyan" style="width:18%;">18.0%</div></div></div>
-        <div class="bar-row"><div class="bar-label" style="width:70px;">CPALL</div>
-          <div class="bar-track"><div class="bar-fill bar-green" style="width:66.2%;">66.2%</div></div></div>
-      </div>
-    </div>
-  </div>
-</div>
-</div>
-</section>
-
-<!-- ===== SLIDE 16: RESULTS COMPARISON ===== -->
-<section data-background-color="#111318" class="fitwrap">
-<div class="fit-inner">
-<div class="fit-body">
-  <span class="anim kicker green">Model 02</span>
-  <h2 class="anim">เปรียบเทียบผลลัพธ์</h2>
-  <div class="anim divider green"></div>
-  <table class="anim">
-    <tr><th style="text-align:left;">พอร์ต</th><th>สัดส่วน (PTT/KBANK/CPALL)</th><th>ความเสี่ยง</th></tr>
-    <tr><td style="text-align:left;">ถือ PTT 100%</td><td>100 / 0 / 0</td><td>5.0%</td></tr>
-    <tr><td style="text-align:left;">ถือ KBANK 100%</td><td>0 / 100 / 0</td><td>4.0%</td></tr>
-    <tr><td style="text-align:left;">ถือ CPALL 100%</td><td>0 / 0 / 100</td><td>3.0%</td></tr>
-    <tr><td style="text-align:left;">แบ่งเท่ากัน</td><td>33 / 33 / 33</td><td>3.69%</td></tr>
-    <tr class="row-accent"><td style="text-align:left;"><strong class="c-green">Minimum Variance</strong></td>
-      <td class="hl-green">15.8 / 18.0 / 66.2</td><td class="hl-green">2.7%</td></tr>
-  </table>
-  <div class="anim callout green" style="margin-top:22px;">
-    <strong class="c-green">ผลลัพธ์ที่น่าทึ่ง:</strong> พอร์ต Minimum Variance เสี่ยงเพียง 2.7%
-    ซึ่ง<strong>ต่ำกว่าหุ้นทุกตัวในพอร์ต</strong> แม้แต่ CPALL ที่ผันผวนน้อยที่สุดยังอยู่ที่ 3.0% —
-    นี่คือ "ปาฏิหาริย์" ของการกระจายความเสี่ยงที่ Markowitz พิสูจน์ด้วยคณิตศาสตร์
-  </div>
-</div>
-</div>
-</section>
-
-<!-- ===== SLIDE 17: COMPARE TWO MODELS ===== -->
 <section data-background-color="#111318" class="fitwrap">
 <div class="fit-inner">
 <div class="fit-body">
@@ -642,7 +627,6 @@
 </div>
 </section>
 
-<!-- ===== SLIDE 18: CLOSING / Q&A ===== -->
 <section data-background-gradient="radial-gradient(circle at 50% 40%, #1d1730, #111318 65%)" class="fitwrap">
 <div class="fit-inner">
 <div class="fit-body">
